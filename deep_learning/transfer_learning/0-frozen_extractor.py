@@ -17,8 +17,9 @@ def build_feature_extractor():
     )
     base_model.trainable = False
 
-    inputs = base_model.input
-    x = K.layers.GlobalAveragePooling2D()(base_model.output)
+    inputs = K.Input(shape=(224, 224, 3))
+    x = base_model(inputs, training=False)
+    x = K.layers.GlobalAveragePooling2D()(x)
 
     model = K.models.Model(inputs=inputs, outputs=x)
     return model
