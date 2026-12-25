@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Unfreeze top layers of a base model for fine-tuning"""
-from tensorflow import keras as K
 
 
 def unfreeze_top_layers(model, n_layers):
@@ -14,14 +13,13 @@ def unfreeze_top_layers(model, n_layers):
 
     Returns: None
     """
-    # If the base model is the second layer of a full model, get it
-    base_model = model.layers[1] if len(model.layers) > 1 and hasattr(
-        model.layers[1], 'layers') else model
+    if len(model.layers) > 1 and hasattr(model.layers[1], 'layers'):
+        base_model = model.layers[1]
+    else:
+        base_model = model
 
-    # Freeze everything first
     for layer in base_model.layers:
         layer.trainable = False
 
-    # Unfreeze the last n_layers
     for layer in base_model.layers[-n_layers:]:
         layer.trainable = True
